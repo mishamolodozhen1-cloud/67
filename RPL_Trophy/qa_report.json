@@ -1,0 +1,606 @@
+{
+ "objects": [
+  {
+   "name": "Crown_SilverBand_01",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825313357530893e-05
+  },
+  {
+   "name": "Crown_SilverBand_02",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.982531271317221e-05
+  },
+  {
+   "name": "Crown_SilverBand_03",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825312365373118e-05
+  },
+  {
+   "name": "Crown_SilverBand_04",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.98253123653764e-05
+  },
+  {
+   "name": "Crown_SilverBand_05",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.982531335752848e-05
+  },
+  {
+   "name": "Crown_SilverBand_06",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825307308731848e-05
+  },
+  {
+   "name": "Crown_SilverBand_07",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.982530883759424e-05
+  },
+  {
+   "name": "Crown_SilverBand_08",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825309292525603e-05
+  },
+  {
+   "name": "Crown_SilverBand_09",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825309292524207e-05
+  },
+  {
+   "name": "Crown_SilverBand_10",
+   "tris": 3840,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.9825307308716347e-05
+  },
+  {
+   "name": "Emblem_Plate",
+   "tris": 8000,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.64343391512973e-06
+  },
+  {
+   "name": "Emblem_BearHead_Enamel",
+   "tris": 7200,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.3566266944066767e-07
+  },
+  {
+   "name": "Emblem_BearMuzzle",
+   "tris": 1728,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.678371880589427e-08
+  },
+  {
+   "name": "Emblem_BearEye_L",
+   "tris": 1440,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.043515423947096e-09
+  },
+  {
+   "name": "Emblem_BearEye_R",
+   "tris": 1440,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.0435154555456705e-09
+  },
+  {
+   "name": "Emblem_BearNose_Enamel",
+   "tris": 1200,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.5922929247447372e-09
+  },
+  {
+   "name": "Stem_SilverRibbon_A1",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.255538910314445e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_A2",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2555389478623317e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_A3",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2555388920499556e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_A4",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.255538910314445e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_A5",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2555389478623317e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_A6",
+   "tris": 3132,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2555388920499556e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B1",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014097324195955e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B2",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014097319558626e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B3",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014098360488512e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B4",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014097324195955e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B5",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014097319558626e-05
+  },
+  {
+   "name": "Stem_SilverRibbon_B6",
+   "tris": 3148,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.3014098360488512e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_01",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.205099531425266e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_01",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767147850172e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_02",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.205100050308842e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_02",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767731155815e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_03",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.2051001258543456e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_03",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767802552625e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_04",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.205099531425266e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_04",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767147850172e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_05",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.205100050308842e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_05",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767731155815e-05
+  },
+  {
+   "name": "Stem_GoldRibbon_06",
+   "tris": 2620,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.2051001258543456e-06
+  },
+  {
+   "name": "Crown_GoldRibbon_06",
+   "tris": 2380,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 1.2996767802552625e-05
+  },
+  {
+   "name": "Base_Tier_1",
+   "tris": 284,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 0.0005226532201632793
+  },
+  {
+   "name": "Base_Groove_1",
+   "tris": 20,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.519533898664154e-05
+  },
+  {
+   "name": "Base_Tier_2",
+   "tris": 284,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 0.00041696485654967193
+  },
+  {
+   "name": "Base_Groove_2",
+   "tris": 20,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.307773151264939e-05
+  },
+  {
+   "name": "Base_Tier_3",
+   "tris": 284,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 0.00038311994512553915
+  },
+  {
+   "name": "Base_Groove_3",
+   "tris": 20,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 2.1053172254837693e-05
+  },
+  {
+   "name": "Base_Tier_4",
+   "tris": 284,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 0.00038191267960196193
+  },
+  {
+   "name": "Base_Plaque_T1_F1",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104969104738126e-07
+  },
+  {
+   "name": "Base_Plaque_T1_F2",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104947307219583e-07
+  },
+  {
+   "name": "Base_Plaque_T1_F3",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104969104737713e-07
+  },
+  {
+   "name": "Base_Plaque_T1_F4",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104985679848159e-07
+  },
+  {
+   "name": "Base_Plaque_T1_F5",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104979140659217e-07
+  },
+  {
+   "name": "Base_Plaque_T1_F6",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 7.104985679849077e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F1",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896150699620245e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F2",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896154716537219e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F3",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896165118616703e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F4",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896162682788238e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F5",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896181342105956e-07
+  },
+  {
+   "name": "Base_Plaque_T2_F6",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.896175589313779e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F1",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.651456625194466e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F2",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.651439358859406e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F3",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.65146606691634e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F4",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.651432805709111e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F5",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.651439339556077e-07
+  },
+  {
+   "name": "Base_Plaque_T3_F6",
+   "tris": 108,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 5.651449810714592e-07
+  },
+  {
+   "name": "Base_GoldCollar",
+   "tris": 768,
+   "non_manifold_edges": 0,
+   "degenerate_faces": 0,
+   "signed_volume": 3.717320672388987e-05
+  }
+ ],
+ "overlaps": [],
+ "expected_contacts": [
+  [
+   "Stem_SilverRibbon_A1",
+   "Base_Tier_4",
+   18
+  ],
+  [
+   "Stem_SilverRibbon_A2",
+   "Base_Tier_4",
+   24
+  ],
+  [
+   "Stem_SilverRibbon_A3",
+   "Base_Tier_4",
+   18
+  ],
+  [
+   "Stem_SilverRibbon_A4",
+   "Base_Tier_4",
+   20
+  ],
+  [
+   "Stem_SilverRibbon_A5",
+   "Base_Tier_4",
+   20
+  ],
+  [
+   "Stem_SilverRibbon_A6",
+   "Base_Tier_4",
+   20
+  ],
+  [
+   "Stem_SilverRibbon_B1",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_SilverRibbon_B2",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_SilverRibbon_B3",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_SilverRibbon_B4",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_SilverRibbon_B5",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_SilverRibbon_B6",
+   "Base_Tier_4",
+   16
+  ],
+  [
+   "Stem_GoldRibbon_01",
+   "Crown_GoldRibbon_01",
+   14
+  ],
+  [
+   "Stem_GoldRibbon_01",
+   "Base_GoldCollar",
+   18
+  ],
+  [
+   "Stem_GoldRibbon_02",
+   "Crown_GoldRibbon_02",
+   25
+  ],
+  [
+   "Stem_GoldRibbon_02",
+   "Base_GoldCollar",
+   18
+  ],
+  [
+   "Stem_GoldRibbon_03",
+   "Crown_GoldRibbon_03",
+   23
+  ],
+  [
+   "Stem_GoldRibbon_03",
+   "Base_GoldCollar",
+   18
+  ],
+  [
+   "Stem_GoldRibbon_04",
+   "Crown_GoldRibbon_04",
+   14
+  ],
+  [
+   "Stem_GoldRibbon_04",
+   "Base_GoldCollar",
+   18
+  ],
+  [
+   "Stem_GoldRibbon_05",
+   "Crown_GoldRibbon_05",
+   25
+  ],
+  [
+   "Stem_GoldRibbon_05",
+   "Base_GoldCollar",
+   18
+  ],
+  [
+   "Stem_GoldRibbon_06",
+   "Crown_GoldRibbon_06",
+   23
+  ],
+  [
+   "Stem_GoldRibbon_06",
+   "Base_GoldCollar",
+   18
+  ]
+ ],
+ "bbox_min": [
+  -0.11213000118732452,
+  -0.11141366511583328,
+  0.0
+ ],
+ "bbox_max": [
+  0.11213000118732452,
+  0.11141366511583328,
+  0.6494300365447998
+ ],
+ "dimensions_m": [
+  0.22426000237464905,
+  0.22282733023166656,
+  0.6494300365447998
+ ],
+ "total_triangles": 130996,
+ "bad_objects": []
+}

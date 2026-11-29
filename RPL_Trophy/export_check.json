@@ -1,0 +1,48 @@
+{
+ "mesh_objects": 66,
+ "expected": 66,
+ "materials": {
+  "M_Gold_Polished.001": {
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "metallic_textured": true,
+   "roughness_textured": true,
+   "normal_mapped": true
+  },
+  "M_Silver_Polished.001": {
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "metallic_textured": true,
+   "roughness_textured": true,
+   "normal_mapped": true
+  },
+  "M_Silver_Plaque.001": {
+   "metallic": 1.0,
+   "roughness": 0.28,
+   "metallic_textured": false,
+   "roughness_textured": false,
+   "normal_mapped": true
+  },
+  "M_Emblem_WhiteEnamel.001": {
+   "metallic": 0.0,
+   "roughness": 0.18,
+   "metallic_textured": false,
+   "roughness_textured": false,
+   "normal_mapped": false
+  },
+  "M_Emblem_BlackEnamel.001": {
+   "metallic": 0.0,
+   "roughness": 0.12,
+   "metallic_textured": false,
+   "roughness_textured": false,
+   "normal_mapped": false
+  }
+ },
+ "triangles": 130996,
+ "dimensions_m": [
+  0.22426,
+  0.22283,
+  0.64943
+ ],
+ "names_missing": []
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кубок РПЛ 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  /* Layout: a tall lit "display case" (the 3D stage) beside a narrow spec rail; stacks on phones. */
+  :root {
+    --bg: #eceef1;          /* cool silver-tinted neutral */
+    --surface: #f8f9fa;
+    --ink: #15181d;
+    --muted: #596171;
+    --line: #d3d8df;
+    --gold: #9a6d1c;        /* trophy gold, darkened for text contrast */
+    --gold-soft: #e9d7b0;
+    --stage-a: #fbfbfc;
+    --stage-b: #d9dde3;
+    --focus: #1f5fbf;
+    --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101215; --surface: #171a1f; --ink: #eceff3; --muted: #9ba4b3; --line: #2a2f37;
+      --gold: #e2b65e; --gold-soft: #3a2f1a; --stage-a: #2b2f36; --stage-b: #0d0f12; --focus: #7fb0ff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101215; --surface: #171a1f; --ink: #eceff3; --muted: #9ba4b3; --line: #2a2f37;
+    --gold: #e2b65e; --gold-soft: #3a2f1a; --stage-a: #2b2f36; --stage-b: #0d0f12; --focus: #7fb0ff;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-body);
+    font-size: 15px; line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 40px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+  header { display: grid; gap: 10px; max-width: 760px; }
+  .eyebrow {
+    font-family: var(--font-data); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.2vw, 44px);
+    line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  h1 span { color: var(--gold); }
+  .lead { margin: 0; color: var(--muted); max-width: 62ch; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .stage {
+    position: relative; width: 100%; height: clamp(460px, 80vh, 880px); border-radius: 14px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 18%, var(--stage-a) 0%, var(--stage-b) 100%);
+    border: 1px solid var(--line); touch-action: none;
+  }
+  .stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+  .loader {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center;
+    color: var(--muted); font-family: var(--font-data); font-size: 13px; pointer-events: none;
+  }
+  .bar { width: 220px; height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: var(--gold); transition: width .2s; }
+  .hint {
+    position: absolute; left: 14px; bottom: 12px; right: 14px; font-size: 12px; color: var(--muted);
+    font-family: var(--font-data); pointer-events: none;
+  }
+  .scale {
+    position: absolute; top: 14px; right: 14px; font-family: var(--font-data); font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--surface) 70%, transparent); padding: 4px 8px; border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+
+  .rail { display: grid; gap: 22px; min-width: 0; }
+  .block { display: grid; gap: 10px; }
+  .block h2 {
+    margin: 0; font-family: var(--font-data); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  button.v, button.t {
+    font: 500 13px/1 var(--font-body); color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 6px; cursor: pointer;
+  }
+  button.v:hover, button.t:hover { border-color: var(--gold); }
+  button.v[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+  button.t { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
+  button.t b { font-family: var(--font-data); font-weight: 500; font-size: 12px; color: var(--gold); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .layers { display: grid; gap: 4px; }
+  .layers label {
+    display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .layers label:hover { border-color: var(--line); background: var(--surface); }
+  .layers input { accent-color: var(--gold); width: 16px; height: 16px; margin: 0; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid var(--line); }
+  .sw.silver { background: linear-gradient(135deg, #ffffff, #8f959e); }
+  .sw.gold { background: linear-gradient(135deg, #f7d98a, #a8741c); }
+  .sw.black { background: #111; }
+  .layers small { margin-left: auto; font-family: var(--font-data); color: var(--muted); font-size: 11px; }
+  dl.specs { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; font-size: 13.5px; }
+  dl.specs dt { color: var(--muted); }
+  dl.specs dd { margin: 0; font-family: var(--font-data); font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  section.gallery { display: grid; gap: 14px; }
+  section.gallery h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+  figure img {
+    width: 100%; max-width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  figcaption { font-size: 12.5px; color: var(--muted); }
+  .files { font-size: 13.5px; color: var(--muted); max-width: 80ch; }
+  .files code { font-family: var(--font-data); font-size: 12.5px; color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">3D-модель · Blender 4.5 · glTF 2.0 · масштаб 1:1</div>
+    <h1>Кубок Российской <span>Премьер-Лиги</span></h1>
+    <p class="lead">Плетёный серебряный шар из десяти лент с эмблемой-медведем, витая ножка-гиперболоид с золотыми лентами внутри и шестигранное ступенчатое основание с табличками. Модель открыта прямо из файла RPL_Trophy.glb.</p>
+  </header>
+
+  <div class="layout">
+    <div class="stage" id="stage">
+      <canvas id="c" tabindex="0" aria-label="Интерактивная 3D-модель кубка"></canvas>
+      <div class="loader" id="loader"><div id="ltext">Загрузка модели…</div><div class="bar"><i id="lbar"></i></div></div>
+      <div class="scale" id="scale">высота 649 мм</div>
+      <div class="hint">Вращение — мышью или пальцем · масштаб — колесом или щипком</div>
+    </div>
+
+    <aside class="rail">
+      <div class="block">
+        <h2>Ракурс</h2>
+        <div class="views" role="group" aria-label="Ракурс камеры">
+          <button class="v" id="v-q" data-view="q" aria-pressed="true">3/4</button>
+          <button class="v" id="v-front" data-view="front" aria-pressed="false">Спереди</button>
+          <button class="v" id="v-back" data-view="back" aria-pressed="false">Сзади</button>
+          <button class="v" id="v-left" data-view="left" aria-pressed="false">Слева</button>
+          <button class="v" id="v-right" data-view="right" aria-pressed="false">Справа</button>
+          <button class="v" id="v-top" data-view="top" aria-pressed="false">Сверху</button>
+        </div>
+        <button class="t" id="spin" aria-pressed="true">Вращение 360° <b id="spinstate">вкл</b></button>
+      </div>
+
+      <div class="block">
+        <h2>Слои</h2>
+        <div class="layers">
+          <label><input type="checkbox" id="l-crown" data-layer="crown" checked><span class="sw silver"></span>Шар: серебряные ленты <small>10</small></label>
+          <label><input type="checkbox" id="l-gold" data-layer="gold" checked><span class="sw gold"></span>Золотая структура <small>13</small></label>
+          <label><input type="checkbox" id="l-stem" data-layer="stem" checked><span class="sw silver"></span>Ножка: серебряные ленты <small>12</small></label>
+          <label><input type="checkbox" id="l-emblem" data-layer="emblem" checked><span class="sw black"></span>Эмблема <small>6</small></label>
+          <label><input type="checkbox" id="l-base" data-layer="base" checked><span class="sw silver"></span>Основание и таблички <small>25</small></label>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Параметры</h2>
+        <dl class="specs">
+          <dt>Высота</dt><dd>649 мм</dd>
+          <dt>Шар, Ø</dt><dd>224 мм</dd>
+          <dt>Основание, по углам</dt><dd>176 мм</dd>
+          <dt>Ленты шара</dt><dd>10 × 18 перекрёстков</dd>
+          <dt>Ленты ножки</dt><dd>6 + 6, гиперболоид</dd>
+          <dt>Эмблема</dt><dd>26,6° над экватором</dd>
+          <dt>Основание</dt><dd>4 яруса, 18 табличек</dd>
+          <dt>Треугольники</dt><dd id="tris">130 996</dd>
+          <dt>Объекты</dt><dd id="objs">66</dd>
+          <dt>Пересечения (QA)</dt><dd>0</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <section class="gallery" aria-label="Рендеры Cycles">
+    <h2>Рендеры Cycles</h2>
+    <div class="shots">
+      <figure><img src="renders/RPL_Trophy_front.png" width="600" height="900" alt="Кубок спереди" loading="lazy"><figcaption>Спереди</figcaption></figure>
+      <figure><img src="renders/RPL_Trophy_three_quarter.png" width="600" height="900" alt="Кубок в ракурсе три четверти" loading="lazy"><figcaption>Три четверти</figcaption></figure>
+      <figure><img src="renders/RPL_Trophy_crown.png" width="600" height="900" alt="Шар с эмблемой крупным планом" loading="lazy"><figcaption>Шар и эмблема</figcaption></figure>
+      <figure><img src="renders/RPL_Trophy_base.png" width="600" height="900" alt="Основание с табличками" loading="lazy"><figcaption>Основание</figcaption></figure>
+    </div>
+    <p class="files">Файлы проекта лежат рядом с этой страницей: <code>RPL_Trophy.blend</code>, <code>RPL_Trophy.glb</code>, <code>RPL_Trophy.gltf</code> с <code>.bin</code> и текстурами, генератор <code>RPL_Trophy.py</code> и рендеры в <code>renders/</code>.</p>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('c');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
+
+// Studio environment for reflections: dark room + soft-box panels (key, fill, rims, top)
+function studioEnv() {
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(12, 8, 12),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.10, 0.10, 0.11), side: THREE.BackSide }));
+  room.position.y = 3; env.add(room);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 0.35, 0.36) }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.95; env.add(floor);
+  const panel = (w, h, pos, look, k, tint = [1, 1, 1]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k * tint[0], k * tint[1], k * tint[2]), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(1.6, 2.0, [-1.8, 1.7, 2.0], [0, 0.3, 0], 9, [1, 0.98, 0.95]);
+  panel(1.8, 1.8, [2.2, 0.8, 1.6], [0, 0.3, 0], 3.2, [0.95, 0.97, 1]);
+  panel(0.4, 2.2, [-1.6, 1.1, -1.6], [0, 0.3, 0], 7);
+  panel(0.4, 2.2, [1.6, 1.1, -1.6], [0, 0.3, 0], 7);
+  panel(1.6, 1.6, [0, 2.8, 0.3], [0, 0, 0], 4.5);
+  panel(2.2, 0.4, [0, 0.6, 2.8], [0, 0.3, 0], 2.2);
+  return env;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
+
+// soft contact shadow under the base
+{
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const g = cv.getContext('2d'); const grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(0.45, 'rgba(0,0,0,0.22)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(cv);
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.0005; scene.add(sh);
+}
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 0.35; controls.maxDistance = 3.2;
+controls.target.set(0, 0.33, 0);
+controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.9;
+
+const VIEWS = {
+  q: [[-0.86, 0.74, 1.12], [0, 0.32, 0]],
+  front: [[0, 0.40, 1.45], [0, 0.33, 0]],
+  back: [[0, 0.40, -1.45], [0, 0.33, 0]],
+  left: [[-1.45, 0.40, 0], [0, 0.33, 0]],
+  right: [[1.45, 0.40, 0], [0, 0.33, 0]],
+  top: [[0, 1.55, 0.0015], [0, 0.30, 0]],
+};
+camera.position.set(...VIEWS.q[0]);
+
+let anim = null;
+function goView(key) {
+  const [p, t] = VIEWS[key];
+  document.querySelectorAll('button.v').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === key)));
+  setSpin(false);
+  if (reduce) { camera.position.set(...p); controls.target.set(...t); controls.update(); return; }
+  anim = { t0: performance.now(), dur: 750, p0: camera.position.clone(), p1: new THREE.Vector3(...p), c0: controls.target.clone(), c1: new THREE.Vector3(...t) };
+}
+document.querySelectorAll('button.v').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
+
+const spinBtn = document.getElementById('spin');
+function setSpin(on) {
+  controls.autoRotate = on;
+  spinBtn.setAttribute('aria-pressed', String(on));
+  document.getElementById('spinstate').textContent = on ? 'вкл' : 'выкл';
+}
+setSpin(!reduce);
+spinBtn.addEventListener('click', () => setSpin(!controls.autoRotate));
+controls.addEventListener('start', () => { anim = null; });
+
+// layers
+const groups = { crown: [], gold: [], stem: [], emblem: [], base: [] };
+function layerOf(name) {
+  if (/GoldRibbon|GoldCollar/.test(name)) return 'gold';
+  if (name.startsWith('Crown_')) return 'crown';
+  if (name.startsWith('Stem_')) return 'stem';
+  if (name.startsWith('Emblem_')) return 'emblem';
+  if (name.startsWith('Base_')) return 'base';
+  return null;
+}
+document.querySelectorAll('.layers input').forEach(inp => inp.addEventListener('change', () => {
+  for (const o of groups[inp.dataset.layer]) o.visible = inp.checked;
+}));
+
+const loader = new GLTFLoader();
+const lbar = document.getElementById('lbar');
+const ltext = document.getElementById('ltext');
+loader.load('RPL_Trophy.glb', (gltf) => {
+  const root = gltf.scene;
+  let tris = 0, objs = 0;
+  root.traverse(o => {
+    if (o.isMesh) {
+      objs++;
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      const l = layerOf(o.name); if (l) groups[l].push(o);
+    }
+  });
+  scene.add(root);
+  const box = new THREE.Box3().setFromObject(root);
+  document.getElementById('scale').textContent = 'высота ' + Math.round((box.max.y - box.min.y) * 1000) + ' мм';
+  document.getElementById('tris').textContent = Math.round(tris).toLocaleString('ru-RU');
+  document.getElementById('objs').textContent = String(objs);
+  document.getElementById('loader').hidden = true;
+  stage.dataset.loaded = '1';
+}, (e) => {
+  if (e.total) { const p = Math.round(100 * e.loaded / e.total); lbar.style.width = p + '%'; ltext.textContent = 'Загрузка модели… ' + p + '%'; }
+}, (err) => {
+  ltext.textContent = 'Не удалось загрузить RPL_Trophy.glb. Обновите страницу; если ошибка повторится, откройте файл из репозитория в любом glTF-просмотрщике.';
+  lbar.parentElement.hidden = true;
+  console.error(err);
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+renderer.setAnimationLoop(() => {
+  if (anim) {
+    const t = Math.min(1, (performance.now() - anim.t0) / anim.dur), k = ease(t);
+    camera.position.lerpVectors(anim.p0, anim.p1, k);
+    controls.target.lerpVectors(anim.c0, anim.c1, k);
+    if (t >= 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+
+</body>
+</html>
